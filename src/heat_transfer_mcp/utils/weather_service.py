@@ -165,8 +165,8 @@ class WeatherDataService:
 
             # A Point asks meteostat to interpolate between stations, and where the
             # network is sparse that yields an empty frame even though a usable
-            # station sits well inside a sensible radius -- Bavla, Gujarat returns
-            # nothing by Point while WMO 42647 (Ahmadabad, 38 km) returns a full
+            # station sits well inside a sensible radius -- a site can return
+            # nothing by Point while a WMO station 38 km away returns a full
             # record. Fall back to the nearest station rather than reporting "no
             # weather data" for a site that has plenty, and say which station was
             # used so the basis can record the distance.
