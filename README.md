@@ -61,7 +61,7 @@ See [known issue details](KNOWN-ISSUES.md), [test results](TEST-RESULTS.md), [co
 
 See LICENSE, NOTICE and THIRD-PARTY-NOTICES for the wrapper and retained upstream material. External dependencies retain their own licenses.
 
-Built by [Puran Water](https://puranwater.com).
+Built on [ht](https://github.com/CalebBell/ht), [fluids](https://github.com/CalebBell/fluids), [thermo](https://github.com/CalebBell/thermo) and [chemicals](https://github.com/CalebBell/chemicals) by Caleb Bell, [CoolProp](https://github.com/CoolProp/CoolProp) and [Meteostat](https://github.com/meteostat/meteostat-python). Adapted as an MCP server by [Puran Water](https://puranwater.com).
 
 Historical source-suite snapshot: 352 passed. These counts predate the cleaned standalone export; they are not its qualification result. Later repairs covered selected subsets only. See [historical quality scope](HISTORICAL-QUALITY.md).
 
