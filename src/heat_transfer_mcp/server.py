@@ -37,6 +37,15 @@ def _make_mcp_tool(spec):
 for spec in ALL_TOOL_SPECS:
     mcp.tool()(_make_mcp_tool(spec))
     logger.info('Registered %s with model-driven schema/unit handling', spec.name)
+try:
+    from puran_mcp_support.engineering.unit_checks import register
+    from puran_mcp_support.engineering.unit_checks.thermal import CHECKS
+except ModuleNotFoundError as exc:
+    if 'unit_checks' not in (exc.name or ''):
+        raise
+    CHECKS = ()
+else:
+    register(mcp, CHECKS)
 from heat_transfer_mcp.utils.import_helpers import HT_AVAILABLE, METEOSTAT_AVAILABLE
 
 def log_server_capabilities():
@@ -51,7 +60,7 @@ def log_server_capabilities():
     logger.info('  Temperature modes: absolute degF/degC/K and delta_degF/delta_degC/K')
     logger.info('  HTC examples: BTU/(hr*ft²*F), Btu/hr-ft²-F, W/m²-K')
     logger.info('=' * 60)
-    logger.info(f'Server registered {len(ALL_TOOL_SPECS)} tools successfully')
+    logger.info(f'Server registered {len(ALL_TOOL_SPECS) + len(CHECKS)} tools successfully')
     logger.info('=' * 60)
 
 def main():
